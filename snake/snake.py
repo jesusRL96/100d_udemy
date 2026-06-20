@@ -7,17 +7,14 @@ class Snake:
         segments_number: int,
     ) -> None:
         self.segments: list[Turtle] = []
-        turtle_possition = [0, 0]
-        for _ in range(segments_number):
-            self.segments.append(self._add_segment(tuple(turtle_possition)))
-            turtle_possition[0] -= 20
-        self.head: Turtle = self.segments[0]
+        self.initial_segments_number = segments_number
+        self.reset()
 
     def move_forward(self):
         for i in range(len(self.segments) - 1, 0, -1):
             xn, yn = self.segments[i - 1].pos()
             self.segments[i].setpos(xn, yn)
-        self.head.forward(10)
+        self.head.forward(5)
 
     def turn_head(self, heading_angle: int):
         self.head.setheading(self.head.heading() + heading_angle)
@@ -32,3 +29,15 @@ class Snake:
 
     def grow(self):
         self.segments.append(self._add_segment(self.segments[-1].pos()))
+
+    def reset(self):
+        for s in self.segments:
+            s.clear()
+            s.hideturtle()
+            del s
+        self.segments.clear()
+        turtle_possition = [0, 0]
+        for _ in range(self.initial_segments_number):
+            self.segments.append(self._add_segment(tuple(turtle_possition)))
+            turtle_possition[0] -= 20
+        self.head: Turtle = self.segments[0]
